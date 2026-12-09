@@ -6,7 +6,7 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 03:03:15 by abait-br          #+#    #+#             */
-/*   Updated: 2026/12/04 14:23:57 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/12/08 17:09:30 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,8 +31,8 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 	disorder = compute_disorder(&a);
-	simple_sort(&a, &b);
-	print_bench(&stats, disorder, "simple");
+	complex_sort(&a, &b);
+	print_bench(&stats, disorder, "complex");
 	free_stack(&a);
 	free_stack(&b);
 	return (0);
