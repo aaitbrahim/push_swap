@@ -3,16 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   adaptive.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abel-kou <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 21:52:29 by abel-kou          #+#    #+#             */
-/*   Updated: 2026/12/06 21:52:29 by abel-kou         ###   ########.fr       */
+/*   Updated: 2026/12/10 18:25:35 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-
-
-#include "../push_swap.h"
+#include "push_swap.h"
 
 static int	pick_strat(int strat, double d)
 {

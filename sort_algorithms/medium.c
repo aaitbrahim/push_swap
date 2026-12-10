@@ -6,7 +6,7 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 21:52:29 by abel-kou          #+#    #+#             */
-/*   Updated: 2026/12/08 18:36:57 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/12/10 17:04:58 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,24 +24,17 @@ static int	ft_isqrt(int n)
 
 static void	push_chunks(t_stack *a, t_stack *b, int chunk)
 {
-	int	pushed;
+	int	limit;
 
-	pushed = 0;
+	limit = chunk;
 	while (a->size > 0)
 	{
-		if (a->head->rank <= pushed)
-		{
+		if (a->head->rank < limit)
 			pb(a, b);
-			rb(b);
-			pushed++;
-		}
-		else if (a->head->rank <= pushed + chunk)
-		{
-			pb(a, b);
-			pushed++;
-		}
 		else
 			ra(a);
+		if (b->size == limit)
+			limit += chunk;
 	}
 }
 
@@ -72,8 +65,12 @@ static int	pos_of_max(t_stack *b)
 void	medium_sort(t_stack *a, t_stack *b)
 {
 	int	pos;
+	int	chunk;
 
-	push_chunks(a, b, ft_isqrt(a->size));
+	if (!small_sort(a, b))
+		return ;
+	chunk = ft_isqrt(a->size);
+	push_chunks(a, b, chunk);
 	while (b->size > 0)
 	{
 		pos = pos_of_max(b);

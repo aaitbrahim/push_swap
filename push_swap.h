@@ -6,7 +6,7 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:12:46 by abait-br          #+#    #+#             */
-/*   Updated: 2026/12/04 16:19:58 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/12/10 18:16:21 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,14 @@
 
 # include "get_next_line/get_next_line.h"
 # include <stddef.h>
+# include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
-# include <stddef.h>
+
+# define S_ADAPTIVE 0
+# define S_SIMPLE 1
+# define S_MEDIUM 2
+# define S_COMPLEX 3
 
 # define OP_SA 0
 # define OP_SB 1
@@ -71,7 +76,7 @@ void				rrr(t_stack *a, t_stack *b);
 void				init_stacks(t_stack *a, t_stack *b, t_stats *stats);
 t_node				*new_node(int value);
 int					is_valid_int(const char *str);
-int					ft_atoi(const char *nptr);
+long				get_digit(const char *nptr);
 int					parse_args(t_stack *a, int argc, char **argv);
 void				free_stack(t_stack *stack);
 int					has_duplicate(t_stack *stack, int value);
@@ -98,8 +103,15 @@ int					read_instructions(t_stack *a, t_stack *b);
 void				execute_instruction(char *line, t_stack *a, t_stack *b);
 int					is_alike(char *line, const char *op);
 void				assign_ranks(t_stack *a);
-int					*copy_and_sort(t_stack *a);
 void				sort_three(t_stack *a);
 void				sort_five(t_stack *a, t_stack *b);
+
+void				adaptive_sort(t_stack *a, t_stack *b, double disorder);
+
+int					ft_strcmp(const char *s1, const char *s2);
+int					parse_flags(int argc, char **argv, int *strat, int *bench);
+void				medium_sort(t_stack *a, t_stack *b);
+void				run_sort(t_stack *a, t_stack *b, int strat, int bench);
+int					small_sort(t_stack *a, t_stack *b);
 
 #endif

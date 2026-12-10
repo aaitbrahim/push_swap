@@ -6,7 +6,7 @@
 /*   By: abait-br <abait-br@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 02:35:49 by abait-br          #+#    #+#             */
-/*   Updated: 2026/12/08 16:03:51 by abait-br         ###   ########.fr       */
+/*   Updated: 2026/12/10 16:15:28 by abait-br         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ static int	fill_argument(char **splited, t_stack *a)
 	{
 		if (is_valid_int(splited[j]) == 0)
 			return (0);
-		nbr = ft_atoi(splited[j]);
+		nbr = get_digit(splited[j]);
 		if (has_duplicate(a, nbr) == 1)
 			return (0);
 		n_node = new_node(nbr);
